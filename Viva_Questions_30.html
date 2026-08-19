@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FullStack Suite - 30 Viva Questions & Model Answers</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 15mm 20mm 15mm;
+  }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.6;
+    background: #ffffff;
+    font-size: 11pt;
+  }
+  .header-cover {
+    background: linear-gradient(135deg, #0f172a, #312e81);
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .header-cover h1 {
+    margin: 0 0 6px 0;
+    font-size: 22pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+  }
+  .header-cover p {
+    margin: 0;
+    font-size: 11pt;
+    color: #cbd5e1;
+  }
+  .badge {
+    display: inline-block;
+    background: #6366f1;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 9pt;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .category-title {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #4338ca;
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 6px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    page-break-after: avoid;
+  }
+  .qa-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #6366f1;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .question {
+    font-weight: 800;
+    font-size: 11pt;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .answer {
+    color: #334155;
+    font-size: 10.5pt;
+  }
+  .answer strong {
+    color: #1e1b4b;
+  }
+  code {
+    font-family: 'Courier New', Courier, monospace;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 9.5pt;
+  }
+  pre {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 9.5pt;
+    overflow-x: auto;
+    margin: 8px 0;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 9pt;
+    color: #94a3b8;
+    margin-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-cover">
+  <h1>FullStack Suite — Viva Preparation Guide</h1>
+  <p>30 Core Questions & Model Answers for Project Viva Examination</p>
+  <span class="badge">Exp 2 • Exp 3 • JWT • RBAC • Calendar • Performance</span>
+</div>
+
+<!-- Category 1 -->
+<div class="category-title">🔐 Category 1: JWT & Authentication (Q1 – Q7)</div>
+
+<div class="qa-card">
+  <div class="question">Q1. What is JWT, and why is it called "stateless" authentication?</div>
+  <div class="answer"><strong>Answer:</strong> JWT (JSON Web Token) is an open standard (RFC 7519) for transmitting information securely between client and server as a JSON object. It is <strong>stateless</strong> because the server does not store session state in a database or memory. All user identity claims, role privileges, and expiry timestamps reside cryptographically inside the token itself.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q2. What are the three parts of a JWT token, and how are they separated?</div>
+  <div class="answer"><strong>Answer:</strong> A JWT consists of three Base64URL-encoded parts separated by dots (<code>.</code>):
+  <br>1. <strong>Header:</strong> Defines algorithm (e.g. <code>HS256</code>) and token type (<code>JWT</code>).
+  <br>2. <strong>Payload:</strong> Contains user data claims (e.g. <code>sub</code>, <code>email</code>, <code>role</code>, <code>iat</code>, <code>exp</code>).
+  <br>3. <strong>Signature:</strong> Hashes the encoded header, payload, and a server secret key to guarantee token integrity.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q3. Why did we use TextEncoder and TextDecoder instead of standard btoa() for Base64URL encoding?</div>
+  <div class="answer"><strong>Answer:</strong> Standard <code>window.btoa()</code> only supports 8-bit ASCII characters. If user claims contain multi-byte UTF-8 emojis (e.g. <code>👑</code>, <code>✍️</code>, <code>👀</code>) or special characters, <code>btoa()</code> throws a <code>DOMException</code>. <code>TextEncoder</code> converts Unicode strings into a <code>Uint8Array</code> byte sequence first, enabling safe Base64URL encoding without errors.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q4. What is the role of the iat and exp claims in a JWT Payload?</div>
+  <div class="answer"><strong>Answer:</strong> <code>iat</code> (Issued At) records the UTC timestamp when the token was generated. <code>exp</code> (Expiration Time) marks when the token expires. Once <code>Date.now() / 1000 > exp</code>, the application automatically invalidates the session and prompts for login.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q5. What happens if a user tries to modify their role in the JWT Payload from "Viewer" to "Admin" using browser tools?</div>
+  <div class="answer"><strong>Answer:</strong> Although the payload can be decoded in client tools, modifying payload text invalidates the <strong>Signature</strong>. When sent to the server, signature verification fails because the attacker lacks the secret key needed to generate a valid hash.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q6. What is the HTTP Authorization Bearer header pattern?</div>
+  <div class="answer"><strong>Answer:</strong> It is the HTTP standard format for attaching tokens to API requests: <code>Authorization: Bearer &lt;token&gt;</code>. In our project, an interceptor attaches this header to authenticated requests.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q7. How does the live JWT Inspector Modal in your project work?</div>
+  <div class="answer"><strong>Answer:</strong> It fetches the token from <code>AuthProvider</code>, splits it into 3 parts via <code>token.split('.')</code>, decodes Header and Payload using <code>TextDecoder</code>, displays payload claims, and calculates real-time TTL countdown.</div>
+</div>
+
+<!-- Category 2 -->
+<div class="category-title">🎒 Category 2: Token Storage & Security (Q8 – Q12)</div>
+
+<div class="qa-card">
+  <div class="question">Q8. What is the difference between storing a JWT in localStorage vs sessionStorage?</div>
+  <div class="answer"><strong>Answer:</strong> <code>localStorage</code> persists token data indefinitely across browser restarts until explicit logout or expiration. <code>sessionStorage</code> retains tokens only for the current browser tab session and clears automatically upon tab closure.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q9. What are the security tradeoffs between localStorage and HTTP-Only Cookies?</div>
+  <div class="answer"><strong>Answer:</strong> <code>localStorage</code> is accessible to JavaScript, making it susceptible to XSS (Cross-Site Scripting). <code>HttpOnly</code> Cookies block JS access, preventing XSS theft, but require anti-CSRF protections (SameSite cookies).</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q10. How does your application handle token cleanup upon Logout?</div>
+  <div class="answer"><strong>Answer:</strong> Clicking logout triggers <code>authService.logout()</code>, which calls <code>removeTokenFromStorage()</code> to clear both <code>localStorage</code> and <code>sessionStorage</code>, resets Auth state to null, and redirects to <code>/login</code>.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q11. How does the application automatically handle an expired JWT token on page reload?</div>
+  <div class="answer"><strong>Answer:</strong> On mount, <code>AuthProvider</code> runs <code>parseJWT(token)</code>. If <code>Date.now() / 1000 > payload.exp</code>, it cleans up storage, invalidates session state, and redirects protected routes to <code>/login</code>.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q12. What is XSS, and how can it impact JWT storage?</div>
+  <div class="answer"><strong>Answer:</strong> XSS (Cross-Site Scripting) involves injecting malicious scripts into a web app. If JWTs reside in <code>localStorage</code>, an XSS script can read <code>localStorage.getItem()</code> and exfiltrate user credentials.</div>
+</div>
+
+<!-- Category 3 -->
+<div class="category-title">🏰 Category 3: Role-Based Access Control & Route Protection (Q13 – Q17)</div>
+
+<div class="qa-card">
+  <div class="question">Q13. What is Role-Based Access Control (RBAC), and what roles are supported?</div>
+  <div class="answer"><strong>Answer:</strong> RBAC restricts permissions based on user roles:
+  <br>• 👑 <strong>Admin:</strong> Full system access, edit/delete all posts, access <code>/admin</code>.
+  <br>• ✍️ <strong>Editor:</strong> Create, auto-save, and edit <strong>ONLY THEIR OWN posts</strong>. Cannot edit others' posts or access <code>/admin</code>.
+  <br>• 👀 <strong>Viewer:</strong> Read-only guest mode.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q14. How are strict Post Ownership Rules enforced for Editors?</div>
+  <div class="answer"><strong>Answer:</strong> Ownership is evaluated via <code>isOwner = draft.authorId === user.id</code>. Editors editing non-owned drafts see locked action buttons 🔒 and are blocked from editing or rescheduling.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q15. How does ProtectedRoute.tsx work in React Router v6?</div>
+  <div class="answer"><strong>Answer:</strong> It checks if <code>isAuthenticated</code> is true (otherwise redirects to <code>/login</code>) and verifies if the user's role matches <code>allowedRoles</code> (otherwise redirects to <code>/403</code>).</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q16. What information is displayed on the /403 Unauthorized Security page?</div>
+  <div class="answer"><strong>Answer:</strong> It displays an HTTP 403 Forbidden alert detailing the user's <strong>Current Role</strong> (e.g. Editor) and <strong>Required Role</strong> (e.g. Admin), with quick links to return to Dashboard or switch accounts.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q17. What is the role of PermissionMatrix.tsx in your application?</div>
+  <div class="answer"><strong>Answer:</strong> It is an interactive summary table comparing capability rights (Calendar, Drag & Drop, Auto-Save, Editing, Admin Panel) across Admin, Editor, and Viewer roles.</div>
+</div>
+
+<!-- Category 4 -->
+<div class="category-title">📝 Category 4: Post Management, Media & Auto-Save (Q18 – Q21)</div>
+
+<div class="qa-card">
+  <div class="question">Q18. How does the 1.5-second Live Auto-Save feature work in DraftManager.tsx?</div>
+  <div class="answer"><strong>Answer:</strong> It uses a debounced <code>useEffect</code> with a React <code>useRef</code> timer reference. Every keystroke resets the timer. If typing pauses for 1.5 seconds, it invokes <code>saveDraft()</code> and updates <code>localStorage</code>.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q19. How does multi-platform character limit validation work in your project?</div>
+  <div class="answer"><strong>Answer:</strong> A configuration dictionary <code>PLATFORM_CHAR_LIMITS</code> defines maximum limits (e.g. Twitter/X: 280). A dynamic progress bar updates as users type, turning red and disabling submission if limits are exceeded.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q20. How does media attachment validation (validatePlatformMedia) work?</div>
+  <div class="answer"><strong>Answer:</strong> It checks attachment file types against target channel rules (e.g. image vs video support) and enforces max media file count limits per platform.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q21. What post statuses are supported in DraftContext.tsx, and how do posts transition?</div>
+  <div class="answer"><strong>Answer:</strong> Posts support four status stages: <code>📝 draft</code> ➡️ <code>⏳ in_review</code> ➡️ <code>📅 scheduled</code> ➡️ <code>🚀 published</code>.</div>
+</div>
+
+<!-- Category 5 -->
+<div class="category-title">📅 Category 5: Interactive Content Calendar & Drag-and-Drop (Q22 – Q26)</div>
+
+<div class="qa-card">
+  <div class="question">Q22. What calendar view modes are implemented in ContentCalendar.tsx?</div>
+  <div class="answer"><strong>Answer:</strong> 
+  <br>1. <strong>Month View:</strong> 7x5/7x6 day grid showing full month posts and today highlight.
+  <br>2. <strong>Week View:</strong> 7 day columns mapped against hourly slots.
+  <br>3. <strong>Day View:</strong> Detailed 24-hour time slot layout.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q23. How is HTML5 Drag-and-Drop scheduling implemented for calendar events?</div>
+  <div class="answer"><strong>Answer:</strong> Event chips have <code>draggable={canEdit}</code>. <code>onDragStart</code> attaches draft ID. <code>onDragOver</code> highlights target day cells with a glowing border. <code>onDrop</code> calculates the new target date/time and executes <code>scheduleDraftDate()</code>.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q24. How does Quick Click-to-Schedule work on empty calendar cells?</div>
+  <div class="answer"><strong>Answer:</strong> Clicking an empty day cell or time slot invokes <code>handleOpenScheduleModal()</code>, pre-filling a modal with the selected date and time for rapid event creation.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q25. How are calendar events filtered dynamically by Category and Status?</div>
+  <div class="answer"><strong>Answer:</strong> Dropdowns update state, triggering a React <code>useMemo</code> that filters posts and groups them by ISO date keys (<code>YYYY-MM-DD</code>) for instant rendering.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q26. What visual indicators distinguish published, scheduled, and draft posts on the calendar?</div>
+  <div class="answer"><strong>Answer:</strong> Icons (<code>🚀</code>, <code>📅</code>, <code>⏳</code>, <code>📝</code>), status badge colors, and glowing blue owner dots (<code>⭐ Your Post</code>).</div>
+</div>
+
+<!-- Category 6 -->
+<div class="category-title">⚡ Category 6: React Performance Optimization (Q27 – Q30)</div>
+
+<div class="qa-card">
+  <div class="question">Q27. How is useMemo used in DraftManager.tsx to optimize draft search and filtering?</div>
+  <div class="answer"><strong>Answer:</strong> Without <code>useMemo</code>, post filtering runs on every single component render. Wrapping filter logic in <code>useMemo</code> ensures array filtering runs ONLY when <code>drafts</code>, <code>activeTabFilter</code>, or <code>searchQuery</code> changes.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q28. How do we measure and display live search performance latency in the UI?</div>
+  <div class="answer"><strong>Answer:</strong> We track execution duration inside <code>useMemo</code> using <code>performance.now()</code> before and after array filtering, displaying latency in a live badge: <code>⚡ Search Latency: 0.12ms (useMemo)</code>.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q29. What is the role of useCallback when passing event handlers to child inputs?</div>
+  <div class="answer"><strong>Answer:</strong> <code>useCallback</code> memoizes function references, preventing new function instances from being created on every parent render and avoiding unnecessary child re-renders.</div>
+</div>
+
+<div class="qa-card">
+  <div class="question">Q30. Summary Question: How do Exp 2, Exp 3, and Performance Optimization work together in your project?</div>
+  <div class="answer"><strong>Answer:</strong> Exp 3 provides JWT security, RBAC privileges, and Content Calendar scheduling. Exp 2 delivers post creation, platform char limits, media uploads, and auto-save. Performance Optimization ties them together with <code>useMemo</code> and <code>useCallback</code> to keep post searching and date calculations sub-millisecond fast under 1ms.</div>
+</div>
+
+<div class="footer-note">
+  FullStack Suite — Generated Viva Study Guide • Exp 2 • Exp 3 • Final Combined Project
+</div>
+
+</body>
+</html>
